@@ -196,7 +196,8 @@ export gw_energy_flux,
 
 include("dynamics.jl")
 export up_down_instability,
-    estimated_time_to_merger, fISCO, ΩISCO, uniform_in_phase, orbital_evolution
+    estimated_time_to_merger, fISCO, ΩISCO, uniform_in_phase, orbital_evolution,
+    kepler_solver
 
 include("waveforms.jl")
 export coorbital_waveform,
