@@ -37,19 +37,15 @@ function kepler_initial_guess(_𝑙::Real, 𝑒̄ₜ::Real)
     return 𝑢1 + δ5 # equation 29
 end
 
-function mean_anomaly_to_eccentric_anomaly(𝑢, 𝑒̄ₜ)
-    𝑢 - 𝑒̄ₜ * sin(𝑢)
+function kepler_nonlinear_system(𝑢, 𝑝)
+    𝑙, 𝑒̄ₜ, ξ, ν = 𝑝
+    return 𝑙 - kepler_equation(𝑢, 𝑒̄ₜ, ξ, ν)
 end
 
-function kepler_equation(𝑢, 𝑝)
-    𝑙, 𝑒̄ₜ = 𝑝
-    return 𝑙 - mean_anomaly_to_eccentric_anomaly(𝑢, 𝑒̄ₜ)
-end
-
-function kepler_solver(𝑙, 𝑒̄ₜ)
+function kepler_solver(𝑙, 𝑒̄ₜ, ξ, ν)
     𝑢₀ = kepler_initial_guess(𝑙, 𝑒̄ₜ)
-    𝑝 = 𝑙, 𝑒̄ₜ
-    prob = NonlinearProblem(kepler_equation, 𝑢₀, 𝑝)
+    𝑝 = 𝑙, 𝑒̄ₜ, ξ, ν
+    prob = NonlinearProblem(kepler_nonlinear_system, 𝑢₀, 𝑝)
     sol = NLS.solve(prob)
     return sol.u
 end

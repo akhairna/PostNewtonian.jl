@@ -78,6 +78,6 @@ include("derived_variables/tidal_coupling.jl")
 export Λ̃, Lambda_tilde
 
 include("derived_variables/eccentric_combinations.jl")
-export ξ, 𝑘̄, 𝑗, 𝑓, 𝑎ᵣ
+export ξ, 𝑘̄, 𝑗, 𝑓, 𝑎ᵣ, kepler_equation
 
 end

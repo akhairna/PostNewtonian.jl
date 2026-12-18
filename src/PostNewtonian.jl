@@ -157,7 +157,8 @@ export total_mass,  # M,  # Avoid clashes: don't export nicer names for importan
     ξ,
     𝑗,
     𝑓,
-    𝑎ᵣ
+    𝑎ᵣ,
+    kepler_equation
 
 include("pn_expressions.jl")
 export gw_energy_flux,
